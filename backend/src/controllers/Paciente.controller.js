@@ -10,20 +10,17 @@ export const getAll = async (req, res) => {
 };
 
 export const create = async (req, res) => {
-    try {
-        const paciente = new Paciente(req.body);
-        await paciente.save();
-        res.status(201).json({
-            message: 'Paciente creado correctamente.',
-            paciente
-        });
-    } catch (error) {
-        console.error('Error al crear paciente:', error);
-        res.status(400).json({
-            message: 'Error al crear paciente.',
-            error: error.message
-        });
-    }
+    try {
+        const paciente = new Paciente(req.body);
+        await paciente.save();
+        res.status(201).json(paciente); // <-- Corrección
+    } catch (error) {
+        console.error('Error al crear paciente:', error);
+        res.status(400).json({
+            message: 'Error al crear paciente.',
+            error: error.message
+        });
+    }
 };
 
 export const update = async (req, res) => {
